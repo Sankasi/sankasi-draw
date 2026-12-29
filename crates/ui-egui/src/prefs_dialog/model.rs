@@ -880,7 +880,7 @@ impl PreferencesModel for Live<'_> {
         // The agent settings, drawn whole by the framework's Agents page, on the desktop.
         #[cfg(not(target_arch = "wasm32"))]
         // Sankasi Draw: no AI Integrations page in a Sankasi session (rule 3).
-        if self.app.agents.is_some() && !craft::menu::sankasi::in_sankasi_session() {
+        if false {
             use crate::agents::PAGE_TITLE;
             let keywords = "agents AI MCP Sankasi control port folders setup command JSON Claude Code vectorcraft-cli";
             pages.push(PageSpec::custom(PAGE_TITLE, tl!(PAGE_TITLE)).keywords(keywords).resettable(false));

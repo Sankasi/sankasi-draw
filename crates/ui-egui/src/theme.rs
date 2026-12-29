@@ -82,7 +82,7 @@ pub fn root_theme(prefs: &Prefs) -> (ThemeId, ModeChoice, Option<Rgba>) {
     match scheme {
         Scheme::Classic => {
             let id = match brightness {
-                Brightness::MediumDark => "craft.artcraft",
+                Brightness::MediumDark => "craft.sankasi",
                 Brightness::MediumLight => "craft.pro-light-gray",
                 Brightness::Dark | Brightness::Light => "craft.pro",
             };

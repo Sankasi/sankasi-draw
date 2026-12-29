@@ -11,89 +11,89 @@ license = "MIT OR Apache-2.0"
 rust-version = "1.100"
 
 [workspace.dependencies]
-craft-cms = { path = "third_party/craft-libs/crates/cms" }
-craft-pdf = { path = "third_party/craft-libs/crates/pdf", default-features = false, features = ["interpret", "write"] }
-craft-docpath = { path = "third_party/craft-libs/crates/docpath", version = "0.1.0" }
-craft-proof = { path = "third_party/craft-libs/crates/proof" }
+craft-cms = { path = "third_party/craft-libs-92f3dc5c3/crates/cms" }
+craft-pdf = { path = "third_party/craft-libs-92f3dc5c3/crates/pdf", default-features = false, features = ["interpret", "write"] }
+craft-docpath = { path = "third_party/craft-libs-92f3dc5c3/crates/docpath", version = "0.1.0" }
+craft-proof = { path = "third_party/craft-libs-92f3dc5c3/crates/proof" }
 # Language packs: the Craft apps' shared font store installs them (#4936).
-craft-font-store = { path = "third_party/craft-libs/crates/font-store" }
-craft-font-catalog = { path = "third_party/craft-libs/crates/font-catalog" }
-craft-font-features = { path = "third_party/craft-libs/crates/font-features" }
-craft-font-color = { path = "third_party/craft-libs/crates/font-color" }
-craft-font-metrics = { path = "third_party/craft-libs/crates/font-metrics" }
-craft-font-cmap = { path = "third_party/craft-libs/crates/font-cmap" }
-craft-font-info = { path = "third_party/craft-libs/crates/font-info" }
-craft-font-source = { path = "third_party/craft-libs/crates/font-source" }
-craft-plist = { path = "third_party/craft-libs/crates/plist" }
-craft-font-cff2 = { path = "third_party/craft-libs/crates/font-cff2" }
+craft-font-store = { path = "third_party/craft-libs-92f3dc5c3/crates/font-store" }
+craft-font-catalog = { path = "third_party/craft-libs-92f3dc5c3/crates/font-catalog" }
+craft-font-features = { path = "third_party/craft-libs-92f3dc5c3/crates/font-features" }
+craft-font-color = { path = "third_party/craft-libs-92f3dc5c3/crates/font-color" }
+craft-font-metrics = { path = "third_party/craft-libs-92f3dc5c3/crates/font-metrics" }
+craft-font-cmap = { path = "third_party/craft-libs-92f3dc5c3/crates/font-cmap" }
+craft-font-info = { path = "third_party/craft-libs-92f3dc5c3/crates/font-info" }
+craft-font-source = { path = "third_party/craft-libs-92f3dc5c3/crates/font-source" }
+craft-plist = { path = "third_party/craft-libs-92f3dc5c3/crates/plist" }
+craft-font-cff2 = { path = "third_party/craft-libs-92f3dc5c3/crates/font-cff2" }
 # The `.vectorcraft` envelope: its members, version, embedded images and the data after the JSON.
-craft-vectorcraft-format = { path = "third_party/craft-libs/crates/vectorcraft-format" }
-craft-gzip = { path = "third_party/craft-libs/crates/gzip" }
+craft-vectorcraft-format = { path = "third_party/craft-libs-92f3dc5c3/crates/vectorcraft-format" }
+craft-gzip = { path = "third_party/craft-libs-92f3dc5c3/crates/gzip" }
 # `.pcraft` documents: their manifest, full-size composite, preview, layer pixels and ICC profile.
-craft-doc = { path = "third_party/craft-libs/crates/doc", features = ["pcraft-pixels"] }
+craft-doc = { path = "third_party/craft-libs-92f3dc5c3/crates/doc", features = ["pcraft-pixels"] }
 # Native Affinity documents (craft-libs#914).
-craft-affinity = { path = "third_party/craft-libs/crates/affinity" }
+craft-affinity = { path = "third_party/craft-libs-92f3dc5c3/crates/affinity" }
 # Bounded CDR (v1-v27) and CMX (32-bit) reader (craft-libs#778).
-craft-cdr = { path = "third_party/craft-libs/crates/cdr" }
+craft-cdr = { path = "third_party/craft-libs-92f3dc5c3/crates/cdr" }
 # SVG parsing, limits, SVGZ and writer (craft-libs#778).
-craft-svg = { path = "third_party/craft-libs/crates/svg", features = ["tree"] }
-craft-mime = { path = "third_party/craft-libs/crates/mime" }
+craft-svg = { path = "third_party/craft-libs-92f3dc5c3/crates/svg", features = ["tree"] }
+craft-mime = { path = "third_party/craft-libs-92f3dc5c3/crates/mime" }
 # Digits typed in any script in numeric fields (`vectorcraft_doc::units`).
-craft-i18n = { path = "third_party/craft-libs/crates/i18n" }
+craft-i18n = { path = "third_party/craft-libs-92f3dc5c3/crates/i18n" }
 # EPS container, previews, ASCII85 and DSC comments (craft-libs#778).
-craft-eps = { path = "third_party/craft-libs/crates/eps" }
+craft-eps = { path = "third_party/craft-libs-92f3dc5c3/crates/eps" }
 # DXF tags, reader and writer (craft-libs#778, #926, #927).
-craft-plotter = { path = "third_party/craft-libs/crates/plotter" }
-craft-dxf = { path = "third_party/craft-libs/crates/dxf" }
+craft-plotter = { path = "third_party/craft-libs-92f3dc5c3/crates/plotter" }
+craft-dxf = { path = "third_party/craft-libs-92f3dc5c3/crates/dxf" }
 # DWG to DXF bytes, in a child process on desktop builds (acadrust 0.6.6, MPL-2.0, unmodified).
-craft-dwg = { path = "third_party/craft-libs/crates/dwg" }
+craft-dwg = { path = "third_party/craft-libs-92f3dc5c3/crates/dwg" }
 # The DWG reader and writer craft-dwg uses, at the rev craft-libs pins (its Cargo.toml). Tests only: it writes the
 # R12, R13 and R14 DWG files that craft-dwg's writer, 2000 and later, does not.
 acadrust = { path = "third_party/acadrust" }
 # WMF, EMF and EMF+ reader (craft-libs#778).
-craft-metafile = { path = "third_party/craft-libs/crates/metafile" }
-craft-xml = { path = "third_party/craft-libs/crates/xml" }
-craft-html = { path = "third_party/craft-libs/crates/html" }
-craft-image-codecs = { path = "third_party/craft-libs/crates/image-codecs" }
-craft-gif = { path = "third_party/craft-libs/crates/gif" }
-craft-tiff = { path = "third_party/craft-libs/crates/tiff" }
-craft-ps = { path = "third_party/craft-libs/crates/ps", default-features = false, features = ["read", "write"] }
-craft-psd = { path = "third_party/craft-libs/crates/psd" }
-craft-stream-codecs = { path = "third_party/craft-libs/crates/stream-codecs" }
-craft-jxl = { path = "third_party/craft-libs/crates/jxl" }
-craft-cfb = { path = "third_party/craft-libs/crates/cfb" }
-craft-codepage = { path = "third_party/craft-libs/crates/codepage" }
-craft-rtf = { path = "third_party/craft-libs/crates/rtf" }
+craft-metafile = { path = "third_party/craft-libs-92f3dc5c3/crates/metafile" }
+craft-xml = { path = "third_party/craft-libs-92f3dc5c3/crates/xml" }
+craft-html = { path = "third_party/craft-libs-92f3dc5c3/crates/html" }
+craft-image-codecs = { path = "third_party/craft-libs-92f3dc5c3/crates/image-codecs" }
+craft-gif = { path = "third_party/craft-libs-92f3dc5c3/crates/gif" }
+craft-tiff = { path = "third_party/craft-libs-92f3dc5c3/crates/tiff" }
+craft-ps = { path = "third_party/craft-libs-92f3dc5c3/crates/ps", default-features = false, features = ["read", "write"] }
+craft-psd = { path = "third_party/craft-libs-92f3dc5c3/crates/psd" }
+craft-stream-codecs = { path = "third_party/craft-libs-92f3dc5c3/crates/stream-codecs" }
+craft-jxl = { path = "third_party/craft-libs-92f3dc5c3/crates/jxl" }
+craft-cfb = { path = "third_party/craft-libs-92f3dc5c3/crates/cfb" }
+craft-codepage = { path = "third_party/craft-libs-92f3dc5c3/crates/codepage" }
+craft-rtf = { path = "third_party/craft-libs-92f3dc5c3/crates/rtf" }
 # The metallic-roughness BRDF and environment light the 3D effects' Roughness and Metallic shade with.
-craft-pbr = { path = "third_party/craft-libs/crates/pbr" }
+craft-pbr = { path = "third_party/craft-libs-92f3dc5c3/crates/pbr" }
 # The CPU rasterizer that draws a 3D effect's Render Settings › Rendered image: depth-buffered triangles, shadow maps.
-craft-raster3d = { path = "third_party/craft-libs/crates/raster3d" }
-craft-texture = { path = "third_party/craft-libs/crates/texture" }
+craft-raster3d = { path = "third_party/craft-libs-92f3dc5c3/crates/raster3d" }
+craft-texture = { path = "third_party/craft-libs-92f3dc5c3/crates/texture" }
 # An image as flat sheets of cut paper: Effect › Artistic › Cutout.
-craft-cutout = { path = "third_party/craft-libs/crates/cutout" }
-craft-materialx = { path = "third_party/craft-libs/crates/materialx" }
-craft-material-source = { path = "third_party/craft-libs/crates/material-source" }
-craft-mesh-ops = { path = "third_party/craft-libs/crates/mesh-ops" }
-craft-mesh = { path = "third_party/craft-libs/crates/mesh", default-features = false, features = ["gltf"] }
-craft-zip = { path = "third_party/craft-libs/crates/zip" }
+craft-cutout = { path = "third_party/craft-libs-92f3dc5c3/crates/cutout" }
+craft-materialx = { path = "third_party/craft-libs-92f3dc5c3/crates/materialx" }
+craft-material-source = { path = "third_party/craft-libs-92f3dc5c3/crates/material-source" }
+craft-mesh-ops = { path = "third_party/craft-libs-92f3dc5c3/crates/mesh-ops" }
+craft-mesh = { path = "third_party/craft-libs-92f3dc5c3/crates/mesh", default-features = false, features = ["gltf"] }
+craft-zip = { path = "third_party/craft-libs-92f3dc5c3/crates/zip" }
 # The craft-objects clipboard payload other Craft apps paste: objects, text, images and their resources.
-craft-objects = { path = "third_party/craft-libs/crates/objects" }
+craft-objects = { path = "third_party/craft-libs-92f3dc5c3/crates/objects" }
 # The anchor-based path model, shape generators, hit testing and shape recognition over kurbo.
-craft-geom = { path = "third_party/craft-libs/crates/geom" }
+craft-geom = { path = "third_party/craft-libs-92f3dc5c3/crates/geom" }
 # Booleans (Pathfinder), Shape Builder regions, Live Paint planar maps, offset, outline stroke and simplify.
-craft-pathops = { path = "third_party/craft-libs/crates/pathops" }
+craft-pathops = { path = "third_party/craft-libs-92f3dc5c3/crates/pathops" }
 # Geometry assertions and proptest strategies for the path model (`geom` feature).
-craft-testkit = { path = "third_party/craft-libs/crates/testkit", features = ["geom"] }
+craft-testkit = { path = "third_party/craft-libs-92f3dc5c3/crates/testkit", features = ["geom"] }
 # The framework facade (`craft::ui`, `craft::settings`, `craft::platform`, ...). No default features: each crate names
 # the members it imports.
-craft = { path = "third_party/craft-libs/crates/craft" }
+craft = { path = "third_party/craft-libs-92f3dc5c3/crates/craft" }
 # Below the egui layer, so not through the facade: the colour harmony rules and their settings (craft-color-ui
 # without its `ui` feature), the colour type they work in, and the craft-fonts tables the text crate's build writes.
-craft-color-ui = { path = "third_party/craft-libs/crates/color-ui" }
-craft-theme = { path = "third_party/craft-libs/crates/theme" }
-craft-fonts-build = { path = "third_party/craft-libs/crates/fonts-build" }
+craft-color-ui = { path = "third_party/craft-libs-92f3dc5c3/crates/color-ui" }
+craft-theme = { path = "third_party/craft-libs-92f3dc5c3/crates/theme" }
+craft-fonts-build = { path = "third_party/craft-libs-92f3dc5c3/crates/fonts-build" }
 # Nightly profile isolation, launch protocol, and security fence.
-craft-nightly = { path = "third_party/craft-libs/crates/nightly" }
+craft-nightly = { path = "third_party/craft-libs-92f3dc5c3/crates/nightly" }
 # internal
 vectorcraft-color = { path = "crates/color" }
 vectorcraft-doc = { path = "crates/doc" }
@@ -277,28 +277,28 @@ codegen-units = 16
 [patch.crates-io]
 # kurbo 0.13.1 with craft-libs' fixes (vendor/kurbo): a point's winding is right beside a cubic that is almost a
 # quadratic, and the stroker skips zero tangents.
-kurbo = { path = "third_party/craft-libs/vendor/kurbo" }
-hayro-syntax = { path = "third_party/craft-libs/vendor/hayro-syntax" }
-hayro-interpret = { path = "third_party/craft-libs/vendor/hayro-interpret" }
-hayro-jbig2 = { path = "third_party/craft-libs/vendor/hayro-jbig2" }
-hayro-cmap = { path = "third_party/craft-libs/vendor/hayro-cmap" }
-hayro-postscript = { path = "third_party/craft-libs/vendor/hayro-postscript" }
-krilla = { path = "third_party/craft-libs/vendor/krilla" }
-linesweeper = { path = "third_party/craft-libs/vendor/linesweeper" }
+kurbo = { path = "third_party/craft-libs-92f3dc5c3/vendor/kurbo" }
+hayro-syntax = { path = "third_party/craft-libs-92f3dc5c3/vendor/hayro-syntax" }
+hayro-interpret = { path = "third_party/craft-libs-92f3dc5c3/vendor/hayro-interpret" }
+hayro-jbig2 = { path = "third_party/craft-libs-92f3dc5c3/vendor/hayro-jbig2" }
+hayro-cmap = { path = "third_party/craft-libs-92f3dc5c3/vendor/hayro-cmap" }
+hayro-postscript = { path = "third_party/craft-libs-92f3dc5c3/vendor/hayro-postscript" }
+krilla = { path = "third_party/craft-libs-92f3dc5c3/vendor/krilla" }
+linesweeper = { path = "third_party/craft-libs-92f3dc5c3/vendor/linesweeper" }
 # skrifa 0.44 (epaint, glifo, usvg) with the automatic hinter's long blue-zone exit (craft-libs vendor/skrifa).
-skrifa = { path = "third_party/craft-libs/vendor/skrifa" }
+skrifa = { path = "third_party/craft-libs-92f3dc5c3/vendor/skrifa" }
 # usvg 0.48.1 (craft-svg, resvg, vectorcraft-svg) that lists a drawing's gradients, patterns, clip paths, masks and
 # filters in time that grows with their number (craft-libs vendor/usvg). `cargo xtask pdf-deps` checks that it is used.
-usvg = { path = "third_party/craft-libs/vendor/usvg" }
+usvg = { path = "third_party/craft-libs-92f3dc5c3/vendor/usvg" }
 # simplecss 0.2.2 (usvg, vectorcraft-svg) that reads long styles in time that grows with their length and tells when a
 # sheet has more rules and declarations than it keeps (craft-libs vendor/simplecss).
-simplecss = { path = "third_party/craft-libs/vendor/simplecss" }
+simplecss = { path = "third_party/craft-libs-92f3dc5c3/vendor/simplecss" }
 # jxl-oxide 0.12.6 and its crates (craft-jxl, vectorcraft-import) whose memory limit also counts ICC profiles, splines,
 # patches and noise (craft-libs vendor/README.craft-jxl.md). All four move together. `cargo xtask pdf-deps` checks them.
-jxl-color = { path = "third_party/craft-libs/vendor/jxl-color" }
-jxl-frame = { path = "third_party/craft-libs/vendor/jxl-frame" }
-jxl-oxide = { path = "third_party/craft-libs/vendor/jxl-oxide" }
-jxl-render = { path = "third_party/craft-libs/vendor/jxl-render" }
+jxl-color = { path = "third_party/craft-libs-92f3dc5c3/vendor/jxl-color" }
+jxl-frame = { path = "third_party/craft-libs-92f3dc5c3/vendor/jxl-frame" }
+jxl-oxide = { path = "third_party/craft-libs-92f3dc5c3/vendor/jxl-oxide" }
+jxl-render = { path = "third_party/craft-libs-92f3dc5c3/vendor/jxl-render" }
 # The egui family at craft::egui_fork::REV: it contains storytold/egui#127 (axis and feature tags given as bytes that
 # no longer panic when a font's tag breaks the OpenType tag rules, #12440).
 ecolor = { path = "third_party/egui/crates/ecolor" }
