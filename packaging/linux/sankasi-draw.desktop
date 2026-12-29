@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Draw
+GenericName=Vector Graphics Editor
+Comment=Draw and edit vector illustrations, SVG and PDF
+Exec=sankasi-draw %F
+TryExec=sankasi-draw
+Icon=sankasi-draw
+Terminal=false
+StartupNotify=true
+StartupWMClass=sankasi-draw
+Categories=Graphics;2DGraphics;VectorGraphics;
+Keywords=vector;illustration;svg;pdf;drawing;bezier;
+MimeType=application/x-freehand;image/svg+xml;application/pdf;application/x-vectorcraft;image/svg+xml-compressed;application/illustrator;application/x-ai-template;image/png;image/jpeg;image/gif;image/webp;image/tiff;image/bmp;application/x-vectorcraft-template;image/vnd.dxf;image/emf;image/wmf;image/x-eps;application/x-affinity;image/vnd.dwg;image/x-dwg-standards;image/x-dwg-template;application/vnd.hp-hpgl;application/x-hpgl-plot;
