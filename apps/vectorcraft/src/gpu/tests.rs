@@ -506,6 +506,33 @@ fn adapters_that_cannot_present_to_the_window_are_never_tried() {
 }
 
 #[test]
+fn when_no_adapter_can_show_the_window_the_first_is_tried_anyway() {
+    // Every adapter reporting it cannot show the window used to end the app with no adapter
+    // at all; the first is tried anyway, in the usual order, and a restart moves on.
+    let mut c = issue_502();
+    for p in &mut c {
+        p.presents = false;
+    }
+    let order = fallback_order(&c, PowerPreference::None, &[], None, None, &[]);
+    let mut expected = c.clone();
+    for p in &mut expected {
+        p.presents = true;
+    }
+    assert_eq!(
+        order,
+        adapter_order(&expected, PowerPreference::None, &[], None, None, &[]),
+        "fallback order is the usual order with presents ignored"
+    );
+    assert_eq!(c[order[0]].name, "NVIDIA GeForce RTX 5070");
+    // A named adapter still comes first, and one a restart left out stays left out.
+    assert_eq!(c[fallback_order(&c, PowerPreference::None, &[], None, Some("radv"), &[])[0]].name, "AMD Ryzen 9 7900X (RADV RAPHAEL_MENDOCINO)");
+    let skip = vec![c[0].key.clone()];
+    assert!(!fallback_order(&c, PowerPreference::None, &[], None, None, &skip).contains(&0));
+    assert!(fallback_order(&c, PowerPreference::None, &[], None, None, &c.iter().map(|p| p.key.clone()).collect::<Vec<_>>()).is_empty());
+    assert!(fallback_order(&[], PowerPreference::None, &[], None, None, &[]).is_empty());
+}
+
+#[test]
 fn wgpu_adapter_name_picks_an_adapter_first_and_the_rest_stay_as_fallbacks() {
     let c = issue_502();
     let order = adapter_order(&c, PowerPreference::HighPerformance, &[], None, Some("radv"), &[]);

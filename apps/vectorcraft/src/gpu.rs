@@ -876,6 +876,28 @@ pub fn watch_first_frame(startup: Arc<Startup>) {
     }
 }
 
+/// The order to try when no adapter reports it can show the window: [`adapter_order`] with
+/// `presents` ignored, so the first adapter is tried anyway. `is_surface_supported` is a hint,
+/// not a guarantee: on a Wayland compositor every adapter can report it cannot show the window
+/// (the OpenGL adapter does on a machine whose Vulkan adapters can), and dying on the hint left
+/// the window with no adapter at all. A restart after a failure on the picked adapter moves on
+/// to the next, and when every adapter has failed, [`finish`] starts again on the software
+/// renderer. Adapters a restart left out (`skip`) stay left out.
+pub fn fallback_order(
+    candidates: &[Candidate],
+    power: PowerPreference,
+    displays: &[DisplayGpu],
+    compositor: Option<(u32, u32)>,
+    named: Option<&str>,
+    skip: &[String],
+) -> Vec<usize> {
+    let mut any: Vec<Candidate> = candidates.to_vec();
+    for c in &mut any {
+        c.presents = true;
+    }
+    adapter_order(&any, power, displays, compositor, named, skip)
+}
+
 /// eframe's adapter choice: the first of [`adapter_order`] for `power`, the GPU the `compositor`
 /// draws with, the GPUs that drive a `displays`, `WGPU_ADAPTER_NAME`, the adapters a restart
 /// left out and those `crashed` ([`LeftOut::adapters`]). Every adapter, the displays and the
@@ -918,11 +940,22 @@ pub fn selector(
         if retried {
             log::warn!("every graphics adapter that can show the window crashed an earlier start: trying them again");
         }
+        let mut order = order;
+        let mut tried_anyway = false;
+        if order.is_empty() && !candidates.is_empty() {
+            // No adapter reports it can show the window: try the first one anyway, rather
+            // than ending the app with no adapter at all.
+            order = fallback_order(&candidates, power, &displays, compositor, named.as_deref(), &skip);
+            tried_anyway = !order.is_empty();
+        }
         let first = order.first().and_then(|&i| adapters.get(i).zip(candidates.get(i)));
         let Some((adapter, chosen)) = first else {
             startup.none_left();
             return Err(format!("no graphics adapter can show the window (power preference {power:?}, {} adapters)", adapters.len()));
         };
+        if tried_anyway {
+            log::warn!("no graphics adapter reports it can show the window: trying {} anyway", chosen.name.trim());
+        }
         let why = match chosen.drives(&displays) {
             _ if chosen.composites(compositor) => "the compositor draws with it".to_string(),
             (_, true) => "it drives the primary display".to_string(),
