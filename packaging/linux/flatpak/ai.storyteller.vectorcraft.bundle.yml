@@ -1,0 +1,10 @@
+app-id: ai.storyteller.vectorcraft
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: vectorcraft
+finish-args:
+  - --share=network
+  - --talk-name=org.freedesktop.Flatpak
+  - --socket=x11
+  - --socket=wayland

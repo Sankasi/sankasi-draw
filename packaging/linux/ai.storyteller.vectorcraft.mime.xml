@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <!-- Types shared-mime-info does not define; the rest of the app's types are shared-mime-info's. -->
+  <mime-type type="application/x-vectorcraft">
+    <comment>Draw document</comment>
+    <glob pattern="*.vectorcraft"/>
+    <glob pattern="*.drawcraft"/>
+  </mime-type>
+  <mime-type type="application/x-vectorcraft-template">
+    <comment>Draw document template</comment>
+    <glob pattern="*.vctemplate"/>
+  </mime-type>
+  <mime-type type="application/x-ai-template">
+    <comment>Illustrator template</comment>
+    <glob pattern="*.ait"/>
+  </mime-type>
+  <mime-type type="application/x-affinity">
+    <comment>Affinity document</comment>
+    <glob pattern="*.afdesign"/>
+    <glob pattern="*.afpub"/>
+    <magic>
+      <match type="string" offset="0" value="\x00\xff\x4b\x41"><match type="string" offset="8" value="nsrP"/></match>
+    </magic>
+  </mime-type>
+  <mime-type type="application/x-freehand">
+    <comment>FreeHand document</comment>
+    <glob pattern="*.fh"/>
+    <glob pattern="*.fh3"/>
+    <glob pattern="*.fh4"/>
+    <glob pattern="*.fh5"/>
+    <glob pattern="*.fh7"/>
+    <glob pattern="*.fh8"/>
+    <glob pattern="*.fh9"/>
+    <glob pattern="*.fh10"/>
+    <glob pattern="*.fh11"/>
+    <glob pattern="*.ft8"/>
+    <glob pattern="*.ft9"/>
+    <glob pattern="*.ft10"/>
+    <glob pattern="*.ft11"/>
+  </mime-type>
+  <mime-type type="image/x-dwg-standards">
+    <comment>DWG standards file</comment>
+    <glob pattern="*.dws"/>
+  </mime-type>
+  <mime-type type="image/x-dwg-template">
+    <comment>DWG template</comment>
+    <glob pattern="*.dwt"/>
+  </mime-type>
+  <mime-type type="application/x-hpgl-plot">
+    <comment>HP-GL plot</comment>
+    <glob pattern="*.plt"/>
+    <glob pattern="*.hgl"/>
+    <glob pattern="*.hpg"/>
+  </mime-type>
+</mime-info>

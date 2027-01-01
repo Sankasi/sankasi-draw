@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw vectorcraft document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>vectorcraft</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Owner</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw drawcraft document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>drawcraft</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw svg document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>svg</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw svgz document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>svgz</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw pdf document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>pdf</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw ai document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>ai</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw ait document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>ait</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw png document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>png</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw jpg document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>jpg</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw jpeg document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>jpeg</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw gif document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>gif</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw webp document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>webp</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw tif document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>tif</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw tiff document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>tiff</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw bmp document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>bmp</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw vctemplate document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>vctemplate</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Owner</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw dxf document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>dxf</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw emf document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>emf</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw wmf document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>wmf</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw eps document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>eps</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw af document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>af</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw afdesign document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>afdesign</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw afpub document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>afpub</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw fh document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>fh</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw fh3 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>fh3</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw fh4 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>fh4</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw fh5 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>fh5</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw fh7 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>fh7</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw fh8 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>fh8</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw fh9 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>fh9</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw fh10 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>fh10</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw fh11 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>fh11</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw ft8 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>ft8</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw ft9 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>ft9</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw ft10 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>ft10</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw ft11 document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>ft11</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw dwg document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>dwg</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw dws document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>dws</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw dwt document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>dwt</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw hpgl document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>hpgl</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw plt document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>plt</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw hgl document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>hgl</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Draw hpg document</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>hpg</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+    </array>
+</dict>
+</plist>

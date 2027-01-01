@@ -1,0 +1,6 @@
+[Thumbnailer Entry]
+Type=Thumbnailer
+TryExec=sankasi-draw
+Exec=sankasi-draw --thumbnail %i %o %s
+Terminal=false
+MimeType=application/x-vectorcraft;application/x-vectorcraft-template;
