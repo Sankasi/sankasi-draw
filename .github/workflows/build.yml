@@ -67,6 +67,8 @@ jobs:
       CARGO_PROFILE_RELEASE_LTO: "off"
       CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
       CARGO_PROFILE_RELEASE_DEBUG: "0"
+      # Two rustc processes at once: the runner's memory is spent on parallel compiles, and a third one got the job OOM-killed (exit 137)
+      CARGO_BUILD_JOBS: "2"
     steps:
       - name: System packages
         run: |
