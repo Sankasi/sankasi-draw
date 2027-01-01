@@ -1118,6 +1118,15 @@ enum Next {
 /// the window needs.
 fn next(why: Option<String>, graphics_failed: bool, frames: u64, picked: Option<&str>, mut skip: Vec<String>, software: Software) -> Next {
     let Some(why) = why else { return Next::Done };
+    // An OpenGL adapter that fails while starting up is tried again on the software
+    // renderer (Mesa's llvmpipe), not just skipped: on a Wayland compositor the
+    // hardware OpenGL adapter can report it cannot show the window and offer no
+    // surface format at all, so skipping it leaves nothing to draw on.
+    if graphics_failed && frames < STARTUP_FRAMES && software == Software::Possible && picked.is_some_and(|p| p.starts_with("Gl:")) {
+        log::error!("the window failed on OpenGL adapter {picked:?} ({why}): starting again on {FALLBACK}");
+        skip.push(picked.unwrap().to_string());
+        return Next::Restart { skip, software: true };
+    }
     if let Some(failed) = restart_without(graphics_failed, frames, picked, &skip) {
         log::error!("the window failed on graphics adapter {failed} ({why}): starting again without it");
         skip.push(failed.to_string());

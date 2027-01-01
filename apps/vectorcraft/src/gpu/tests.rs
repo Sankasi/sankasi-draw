@@ -773,6 +773,27 @@ fn a_start_no_adapter_can_show_tries_the_software_renderer_once() {
 /// The fallback start is tried on every platform but Windows, once, and never when the user names
 /// the backend or the adapter.
 #[test]
+fn an_opengl_adapter_that_fails_starts_again_on_the_software_renderer() {
+    // The hardware OpenGL adapter on a Wayland compositor can offer no surface
+    // format at all; skipping it alone leaves nothing, so the software
+    // renderer (llvmpipe) is tried instead.
+    let gl = Some("Gl:10de:0000");
+    assert_eq!(
+        next(Some("no valid format".into()), true, 0, gl, vec![], Software::Possible),
+        Next::Restart { skip: vec!["Gl:10de:0000".into()], software: true }
+    );
+    // Already on the software renderer, or a Vulkan adapter: the usual restart.
+    assert_eq!(
+        next(Some("no valid format".into()), true, 0, gl, vec![], Software::Tried),
+        Next::Restart { skip: vec!["Gl:10de:0000".into()], software: false }
+    );
+    assert_eq!(
+        next(Some("lost".into()), true, 0, Some("Vulkan:10de:1f08"), vec![], Software::Possible),
+        Next::Restart { skip: vec!["Vulkan:10de:1f08".into()], software: false }
+    );
+}
+
+#[test]
 fn the_fallback_renderer_is_tried_once_and_not_on_windows_or_an_explicit_choice() {
     assert_eq!(Software::decide(false, false, false), Software::Possible);
     assert_eq!(Software::decide(false, false, true), Software::Tried);
