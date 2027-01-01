@@ -61,14 +61,14 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     container: debian:trixie
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       # the tests do not need the shipped build's thin LTO and single code unit: they compile about twice as fast without
       CARGO_PROFILE_RELEASE_LTO: "off"
       CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
       CARGO_PROFILE_RELEASE_DEBUG: "0"
-      # Two rustc processes at once: the runner's memory is spent on parallel compiles, and a third one got the job OOM-killed (exit 137)
-      CARGO_BUILD_JOBS: "2"
+      # One rustc at a time: two parallel jobs still OOM-killed the job (exit 137) linking a big test binary
+      CARGO_BUILD_JOBS: "1"
     steps:
       - name: System packages
         run: |
