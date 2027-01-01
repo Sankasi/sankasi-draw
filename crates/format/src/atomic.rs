@@ -1444,6 +1444,25 @@ mod tests {
         }
     }
 
+    /// A fill that fails part way (a crash, a full disk) leaves the file as it was and
+    /// leaves no temporary file beside it: the new content is renamed over the old only
+    /// once it is whole and flushed.
+    #[test]
+    fn a_failed_fill_leaves_the_old_file_and_no_temporary() {
+        let dir = vectorcraft_testkit::TempDir::new("failed-fill");
+        let path = dir.join("doc.vectorcraft");
+        write_atomic(&path, b"old").unwrap();
+        let failed = write_atomic_with(&path, |f| {
+            f.write_all(b"new, part")?;
+            Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"))
+        });
+        assert!(failed.unwrap_err().to_string().contains("disk full"));
+        assert_eq!(std::fs::read(&path).unwrap(), b"old");
+        let leftovers: Vec<_> =
+            std::fs::read_dir(&dir).unwrap().filter_map(Result::ok).filter(|e| e.file_name().to_string_lossy().contains(".tmp")).collect();
+        assert!(leftovers.is_empty(), "temporary files left: {leftovers:?}");
+    }
+
     #[test]
     fn readonly_classification_uses_the_terminal_kind_and_excludes_recovery() {
         for (kind, expected) in [

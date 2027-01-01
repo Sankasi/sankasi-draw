@@ -376,6 +376,15 @@ mod tests {
         (app, signal)
     }
 
+    /// Sankasi builds never run their own updater: updates come only through the
+    /// Sankasi software sources, so no build checks, downloads or installs a release.
+    #[test]
+    fn sankasi_builds_never_allow_their_own_updater() {
+        for identity in [crate::os_window::LaunchIdentity::Stable, crate::os_window::LaunchIdentity::NightlyV1] {
+            assert!(!app_updates_allowed_for(identity), "{identity:?} would check the upstream feed");
+        }
+    }
+
     /// The check at start waits for the window's first passes, asking for more while it waits,
     /// and then asks for a release once.
     #[test]

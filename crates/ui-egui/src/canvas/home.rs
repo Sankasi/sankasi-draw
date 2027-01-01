@@ -62,8 +62,8 @@ pub(super) fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     }
     // The card shows an upright page, as Letter's does; the dialog it opens sets the size.
     templates.push(Template::new(NEW_DIALOG_CARD, tl!("More Settings"), tl!("Custom size and units")).page(612.0, 792.0));
+    // Sankasi: no community card on the start page.
     let links: Vec<StartLink> = vec![];
-    let _ = crate::credits::discord_url(app); // Sankasi: no community card on the start page
     let mut pressed = None;
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect).layout(egui::Layout::top_down(egui::Align::Min)));
     let words = recent_words(app.ui_language());

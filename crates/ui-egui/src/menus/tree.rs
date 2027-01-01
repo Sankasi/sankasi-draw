@@ -835,6 +835,7 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                 c("Draw Help…", "help.discover"),
                 c("Safe Mode…", "help.safeMode"),
                 c("Copy Troubleshooting Info", "help.copyTroubleshootingInfo"),
+                c("Check for Updates…", "help.checkForUpdates"),
                 Sep,
                 c("About Draw", "help.about").role(ItemRole::About).platforms(not_mac()),
             ],
@@ -892,7 +893,7 @@ fn not_mac() -> Platforms {
     Platforms::WINDOWS | Platforms::LINUX | Platforms::WEB
 }
 
-/// The application menu, shown on macOS only: About and Discord, and the Settings pages, Language
+/// The application menu, shown on macOS only: About, and the Settings pages, Language
 /// and Appearance the Mac layout places by their roles.
 fn app_menu() -> Vec<Node> {
     let settings: Vec<Node> = vectorcraft_engine::cmd::prefscmds::PREF_CATEGORIES
